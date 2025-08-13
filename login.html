@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>login page</title>
+    </head>
+    <body>
+        <div>
+            <h2>LOGIN</h2>
+            <input type="text" placeholder="enter your name " id="input1"><br>
+            <input type="text" placeholder="enter your password" id="input2"><br>
+            <input type="text" placeholder="conform password" id="input3"><br>
+            <input type="number" placeholder="enter your phonenumber" id="input4"><br>
+            <button onclick="handlesubmit()">login</button>
+        </div>
+    </body>
+    <script>
+        function handlesubmit(){
+            let loginname = document.getElementById("input1").value
+            let loginpassword = document.getElementById("input2").value 
+            let loginconfirmpassword = document.getElementById("input3").value
+            let loginphonenumber = document.getElementById("input4").value 
+            let signupname = localStorage.getItem("name")
+            let signuppassword = localStorage.getItem("passsword")
+            let signupconfirmpassword = localStorage.getItem("conformpassword")
+            let signupphonenumber = localStorage.getItem("phonenumber")
+
+            if(loginname ===''|| loginpassword ===''|| loginconfirmpassword ===''|| loginphonenumber ===''){
+                alert("pls fill all the details")
+            }else if(signupname === loginname && signuppassword === loginpassword && signupconfirmpassword === loginconfirmpassword && signupphonenumber === loginphonenumber){
+                alert("login succesfull")
+            }else{
+                alert("login failed")
+            }
+        }
+    </script>
+</html>

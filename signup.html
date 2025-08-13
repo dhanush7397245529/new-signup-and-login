@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>signup page</title>
+    </head>
+    <body>
+        <div>
+            <h2>sign up</h2>
+            <input type="text" placeholder="enter your name" id="input1"><br>
+            <input type="text" placeholder="enter your password" id="input2"><br>
+            <input type="text" placeholder="confirm password" id="input3"><br>
+            <input type="number" placeholder="enter your phonenumber" id="input4"><br>
+            <button onclick="handlesubmit()">sign up</button>
+        </div>
+    </body>
+    <script>
+        function handlesubmit() {
+            let name = document.getElementById("input1").value.trim();
+            let password = document.getElementById("input2").value.trim();
+            let confirmpassword = document.getElementById("input3").value.trim();
+            let phonenumber = document.getElementById("input4").value.trim();
+
+            if(name ===''|| password ===''|| confirmpassword ===''|| phonenumber ===''){
+                alert("please fill all the details")
+            }else if(password!=confirmpassword){
+                alert("invalid password")
+            }else{
+                alert("signup successfull")
+                localStorage.setItem("name", name)
+                localStorage.setItem("password",password)
+                localStorage.setItem("confirmpassword",confirmpassword)
+                localStorage.setItem("phonenumber",phonenumber)
+                window.location.href = "login.html"
+            }
+            }
+                
+        
+    </script>
+</html>
